@@ -6,13 +6,19 @@ jobs:
   build:
     runs-on: ubuntu-latest
     timeout-minutes: 8
-    environment: {name: github-pages, url: '${{ steps.d.outputs.page_url }}'}
+    environment: {name: github-pages, url: '${{ steps.d.outputs.page_url || steps.d2.outputs.page_url }}'}
     steps:
       - uses: actions/checkout@v4
       - run: DAY=$(TZ=Asia/Taipei date +%F) node build.js
       - uses: actions/upload-pages-artifact@v3
         with: {path: _site}
       - id: d
+        continue-on-error: true
+        uses: actions/deploy-pages@v4
+      - if: steps.d.outcome == 'failure'
+        run: sleep 60
+      - id: d2
+        if: steps.d.outcome == 'failure'
         uses: actions/deploy-pages@v4
       - continue-on-error: true
         run: pip install -q requests && python ping.py
