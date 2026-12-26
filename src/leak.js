@@ -1,0 +1,36 @@
+/* 一年漏掉多少錢：五個洞的算法（node 也用）和頁面操作。金額一律用元／美元 */
+const LKD=250,LKB=[['n',900,900],['g',60,4],['h',8,8],['l',250,30],['w',3,3]],
+/* 代號, 詳細頁, 每格：代號, 最小, 最大, 一格, 中文預設, 英文預設 */
+LKH=[['dn','downtime-cost',[['t',0,200,1,12,12]]],['co','changeover',[['c',0,40,1,3,3],['m',0,480,5,40,40]]],['df','defect-cost',[['r',0,30,.1,3,3],['k',0,5000,1,120,5]]],['id','line-balance',[['p',0,500,1,20,20],['i',0,60,1,15,15]]],['iv','inventory-carrying-cost',[['s',0,20000,10,500,160],['v',0,60,1,12,12]]]];
+const lkdef=e=>({...Object.fromEntries(LKB.map(a=>[a[0],a[e?2:1]])),...Object.fromEntries(LKH.flatMap(h=>h[2].map(a=>[a[0],a[e?5:4]]))),f:0});
+/* f=1 訂單做不完：停掉的時間少賺的是「賣價扣材料」；f=0 做得完：漏的是等的人的工資 */
+const lkcalc=(v,e)=>{const hr=v.f?v.n/Math.max(.5,v.h)*v.g:v.w*v.l,ch=Math.min(v.h,v.c*v.m/60);return{hr,ch,dn:v.t*12*hr,co:ch*LKD*hr,df:v.n*v.r/100*v.k*LKD,id:v.p*v.h*v.i/100*v.l*LKD,iv:v.s*(e?1000:10000)*v.v/100}};
+const lksum=r=>LKH.reduce((a,h)=>a+r[h[0]],0),lktop=r=>LKH.map(h=>h[0]).reduce((a,k)=>r[k]>r[a]?k:a);
+const lkn=(x,d)=>(+x.toFixed(d)).toLocaleString('en-US',{maximumFractionDigits:d});
+/* [數字, 單位] */
+const lkm=(x,e)=>{if(e)return x>=1e9?['$'+lkn(x/1e9,2)+'B','']:x>=1e6?['$'+lkn(x/1e6,2)+'M','']:x>=1e3?['$'+lkn(x/1e3,x<1e5?1:0)+'k','']:['$'+lkn(x,0),''];return x>=1e8?[lkn(x/1e8,2),' 億']:[lkn(x/1e4,x<1e6?1:0),' 萬']};
+if(typeof module!=='undefined')module.exports={LKD,LKB,LKH,lkdef,lkcalc,lksum,lktop,lkm,lkn};
+if(typeof document!=='undefined')(()=>{const $=q=>document.querySelector(q),$$=q=>[...document.querySelectorAll(q)],B=document.body,X=YX,e=LG==='e',NS='http://www.w3.org/2000/svg',el=(t,c,s)=>{const x=document.createElement(t);if(c)x.className=c;if(s!=null)x.textContent=s;return x};
+const V=lkdef(e);let cur=lktop(lkcalc(V,e)),touched=0;const M=x=>lkm(x,e).join(''),A=Object.fromEntries([...LKB.map(a=>[a[0]]),...LKH.flatMap(h=>h[2])].map(a=>[a[0],a]));
+{const q=new URLSearchParams(location.hash.slice(1));for(const k in V){const x=q.get(k);if(x!==null&&x!==''&&isFinite(+x)&&+x>=0){V[k]=k==='f'?(+x?1:0):Math.min(1e7,+x);touched=1}}const o=q.get('o');if(LKH.some(h=>h[0]===o))cur=o;else if(touched)cur=lktop(lkcalc(V,e))}
+const no=Math.random()<.5?'010':'011',I={PV:'M20 12H4M10 6l-6 6 6 6',NX:'M4 12h16M14 6l6 6-6 6',CP:'M9 15l6-6M11 6l2-2a4 4 0 0 1 6 6l-2 2M13 18l-2 2a4 4 0 0 1-6-6l2-2',FS:'M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5',SH:'M9 4v5H4M20 9h-5V4M15 20v-5h5M4 15h5v5'},N={PV:TX.pv,NX:TX.nx,CP:X.cp,FS:TX.full};
+const ico=k=>{const s=document.createElementNS(NS,'svg'),p=document.createElementNS(NS,'path');s.setAttribute('viewBox','0 0 24 24');s.setAttribute('aria-hidden','true');p.setAttribute('d',I[k]);s.append(p);return s};
+$$('[data-b]').forEach(o=>{const k=o.dataset.b,w=el('span','bt b'+no),b=o.tagName==='A'?el('a'):el('button');if(o.tagName==='A')b.href=o.getAttribute('href');else b.type='button';b.dataset.f=k;b.ariaLabel=N[k];b.append(ico(k),el('span','',N[k]));const c=el('a','no0',no);c.href='https://button-code.github.io/';c.target='_blank';c.rel='noopener';c.ariaLabel='Button '+no;w.append(b,c);o.replaceWith(w)});
+const f2=(s,o)=>s.replace(/\{(\w+)\}/g,(_,k)=>o[k]),num=x=>lkn(x,2);
+function draw(){const r=lkcalc(V,e),T=lksum(r),mx=Math.max(...LKH.map(h=>r[h[0]])),bh=parseFloat(getComputedStyle($('.lp')).getPropertyValue('--bh'))||17,top=lktop(r),[a,u]=lkm(T,e);$('.rs').textContent=a;$('.un').textContent=e?X.yr:u.trim()+X.yr;$('.rs').classList.toggle('lg',a.length>5);
+$$('.lc').forEach(c=>{const k=c.dataset.o,f=c.querySelector('.fa'),H=f.clientHeight,q=mx?r[k]/mx:0,n=r[k]>0?Math.max(1,Math.round((H-bh-3)/bh*q)):0;c.querySelector('.pi').style.height=n*bh+'px';f.style.setProperty('--d',Math.max(0,H-n*bh-bh*.7)+'px');f.classList.toggle('no',!n);c.classList.toggle('hot',k===top&&T>0);c.setAttribute('aria-pressed',k===cur);c.querySelector('b').textContent=M(r[k])});
+$$('.ls5').forEach(p=>p.hidden=p.dataset.o!==cur);$$('[data-k]').forEach(i=>{if(i!==document.activeElement)i.value=+V[i.dataset.k].toFixed(2)});$$('[data-r]').forEach(i=>i.value=V[i.dataset.r]);$$('[data-m]').forEach(b=>{const o=+b.dataset.m===V.f;b.classList.toggle('on',o);b.setAttribute('aria-pressed',o)});
+const o={t:num(V.t),c:num(V.c),m:num(V.m),r:num(V.r),k:num(V.k),p:num(V.p),i:num(V.i),s:num(V.s),v:num(V.v),n:num(V.n),h:num(V.h),l:num(V.l),w:num(V.w),q:lkn(r.hr,0),d:LKD,z:M(r[cur])};
+$('.say').textContent=V.c*V.m/60>V.h&&cur==='co'?X.long:f2(X.how[cur],{...o,x:f2(X.hr[V.f],o)});
+const j=X.nm[top],half=r[top]/2;$('#tn').textContent=T>0?j:'—';$('#ta').textContent=T>0?M(r[top]):'';$('#tp').textContent=T>0?f2(X.pct,{p:Math.round(r[top]/T*100)}):X.none;$('#th').textContent=(e?'':'')+M(half);$('#tt').replaceChildren(...X.tip[top].map(t=>el('li','',t)));$('#tl').href=LKH.find(h=>h[0]===top)[1]+'.html';$('#tl span').textContent=f2(X.det,{n:j})}
+const msg=()=>{const r=lkcalc(V,e),t=lktop(r);return f2(X.msg,{T:M(lksum(r)),L:LKH.map(h=>X.nm[h[0]]+' '+M(r[h[0]])).join(X.sep),f:X.fm[V.f],b:X.nm[t]})};
+const link=()=>{const q=new URLSearchParams();for(const k in V)q.set(k,+V[k].toFixed(2));q.set('o',cur);history.replaceState(null,'',location.search+'#'+q);return location.origin+location.pathname+'#'+q};
+const toast=s=>{const t=$('.toast');t.textContent=s;t.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.remove('on'),2600)},tab=t=>{B.dataset.v=t;$$('.tabs button').forEach(b=>b.classList.toggle('on',b.dataset.t===t));draw()};
+const full=v=>{const b=$('#box'),f=$('[data-f=FS]');b.classList.toggle('full',v);f.replaceChildren(ico(v?'SH':'FS'),el('span','',v?TX.small:TX.full));f.ariaLabel=v?TX.small:TX.full;setTimeout(draw,60)};
+document.addEventListener('input',x=>{const i=x.target,k=i.dataset.k||i.dataset.r;if(!k)return;const v=Math.max(0,Math.min(1e7,parseFloat(i.value)||0));V[k]=v;draw()});
+document.addEventListener('focusout',x=>{if(x.target.dataset&&x.target.dataset.k)setTimeout(draw,0)});
+const dlg=$('#info');document.addEventListener('click',async x=>{const c=x.target.closest('.lc');if(c){cur=c.dataset.o;draw();return}if(x.target.closest('[data-info]'))dlg.showModal();if(x.target.closest('[data-close]')||x.target===dlg)dlg.close();const b=x.target.closest('button');if(!b)return;
+if(b.dataset.t)tab(b.dataset.t);else if(b.dataset.m){V.f=+b.dataset.m;draw()}else if(b.dataset.f==='FS')full(!$('#box').classList.contains('full'));else if(b.dataset.f==='CP'){const t=msg().split('\n').slice(0,2).join('\n')+'\n'+link();try{await navigator.clipboard.writeText(t)}catch{const a=el('textarea');a.value=t;B.append(a);a.select();document.execCommand('copy');a.remove()}toast(X.cpd)}
+else if('send'in b.dataset){full(false);$('.tk').click();setTimeout(()=>{const n=$('#tk-n');if(n&&(!n.value||n.value===n.dataset.auto)){n.value=msg();n.dataset.auto=n.value}},60)}});
+document.addEventListener('keydown',x=>{if(dlg.open||x.target.matches('input,textarea'))return;if(x.key==='Escape')full(false);if(x.key==='ArrowLeft')$('[data-f=PV]').click();if(x.key==='ArrowRight')$('[data-f=NX]').click()});
+const bead=()=>{const c=$('.z2 [aria-current]').getBoundingClientRect(),z=$('.str').getBoundingClientRect(),h=$('.bead');h.style.transform=`translateX(${c.left-z.left+c.width/2-h.offsetWidth/2}px)`};let rz;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>{bead();draw()},80)});draw();bead();document.fonts&&document.fonts.ready.then(()=>{bead();draw()})})();
