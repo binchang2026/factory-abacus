@@ -1,35 +1,27 @@
-# 工廠算盤 Factory Abacus
-12 個工廠計算：節拍、標準工時、前置時間、平衡率、人力、OEE、日產、換線批量、直通率、不良成本、看板、安全庫存。中英文。
-https://binchang2026.github.io/factory-abacus/ ・ https://binchang2026.github.io/factory-abacus/en/
+# Factory Abacus: free shop-floor calculators
 
-`node build.js` 產生網站到 `_site/`。公式都在 `src/calc.js`；有 `m:1` 的只放在目錄，不放首頁磚（要多投幾件、存貨週轉天數）。
+Takt time, OEE, line balance, standard time, safety stock, machining quotes and more. Runs in your browser: no login, nothing is uploaded. English and Traditional Chinese.
 
-山積表（`yamazumi.html`，中英文）：貼上工序和秒數，畫圖、算平衡率、找最好的排站；核心算法在 `src/yama.js`，18 道以內是窮舉的最佳解，三題練習的數字都是自編的。
+**[Open the calculators](https://binchang2026.github.io/factory-abacus/en/)** · **[中文版](https://binchang2026.github.io/factory-abacus/)** · **[Free Excel templates](https://binchang2026.github.io/factory-abacus/en/excel-templates.html)**
 
-工廠佈置圖（`layout.html`，中英文）：拖機台、排製程順序，算一件走幾公尺、一天幾公里，標出太窄的通道，並找「對調哪兩台最省」；核心算法在 `src/layout.js`，示範廠房是自編的。
+## What does it cost you?
+[What your factory loses in a year](https://binchang2026.github.io/factory-abacus/en/factory-loss.html) · [Rush order fee](https://binchang2026.github.io/factory-abacus/en/rush-order-fee.html) · [Overtime or hire](https://binchang2026.github.io/factory-abacus/en/overtime-or-hire.html) · [Buy another machine?](https://binchang2026.github.io/factory-abacus/en/buy-another-machine.html) · [Operator turnover cost](https://binchang2026.github.io/factory-abacus/en/operator-turnover-cost.html) · [Demand charge: what one peak costs](https://binchang2026.github.io/factory-abacus/en/demand-charge.html) · [Start ovens in batches](https://binchang2026.github.io/factory-abacus/en/stagger-startup.html) · [Machine hour rate](https://binchang2026.github.io/factory-abacus/en/machine-hour-rate.html) · [Quote price per part](https://binchang2026.github.io/factory-abacus/en/quote-price.html) · [Quoted vs actual time](https://binchang2026.github.io/factory-abacus/en/quoted-vs-actual-time.html) · [Downtime cost](https://binchang2026.github.io/factory-abacus/en/downtime-cost.html) · [Cost of defects](https://binchang2026.github.io/factory-abacus/en/defect-cost.html) · [Inventory carrying cost](https://binchang2026.github.io/factory-abacus/en/inventory-carrying-cost.html)
 
-產能負荷表：`capacity-load.html`，算法和操作在 `src/load.js`，文字和版面在 `src/load.page.js`。貼上訂單，看哪一台超過 100%，按一下搬單，搬不動就算加班和外包。
+## Run the floor
+[Production schedule](https://binchang2026.github.io/factory-abacus/en/production-schedule.html) · [Skills matrix: who runs what](https://binchang2026.github.io/factory-abacus/en/skills-matrix.html) · [Free Excel templates](https://binchang2026.github.io/factory-abacus/en/excel-templates.html) · [Takt time](https://binchang2026.github.io/factory-abacus/en/takt-time.html) · [Standard time](https://binchang2026.github.io/factory-abacus/en/standard-time.html) · [Production lead time](https://binchang2026.github.io/factory-abacus/en/lead-time.html) · [Line balance](https://binchang2026.github.io/factory-abacus/en/line-balance.html) · [Headcount](https://binchang2026.github.io/factory-abacus/en/headcount.html) · [Units per labor hour](https://binchang2026.github.io/factory-abacus/en/upph.html) · [Machine utilization](https://binchang2026.github.io/factory-abacus/en/machine-utilization.html) · [OEE](https://binchang2026.github.io/factory-abacus/en/oee.html) · [Daily capacity](https://binchang2026.github.io/factory-abacus/en/capacity.html) · [Minimum batch size](https://binchang2026.github.io/factory-abacus/en/changeover.html) · [Rolled throughput yield](https://binchang2026.github.io/factory-abacus/en/first-pass-yield.html) · [Scrap allowance](https://binchang2026.github.io/factory-abacus/en/scrap-allowance.html) · [Kanban quantity](https://binchang2026.github.io/factory-abacus/en/kanban.html) · [Safety stock](https://binchang2026.github.io/factory-abacus/en/safety-stock.html) · [Days of inventory](https://binchang2026.github.io/factory-abacus/en/inventory-days.html) · [Hourly production board](https://binchang2026.github.io/factory-abacus/en/hourly-board.html) · [Yamazumi chart maker](https://binchang2026.github.io/factory-abacus/en/yamazumi.html) · [Factory layout planner](https://binchang2026.github.io/factory-abacus/en/layout.html) · [Machine load chart](https://binchang2026.github.io/factory-abacus/en/capacity-load.html)
 
-Bin Chang
+Every page shows the formula, an example with real units, and a link that keeps your numbers. Found a wrong number, or need one that is not here? Press **Contact** on any page.
 
-稼動率（machine-utilization）、每人每小時產出（upph）、機台一小時成本（machine-hour-rate，中英預設值不同）：不上首頁，從目錄和相關頁進去。每個計算按「分享這張」會出一張 1200×900 的圖，連結 # 後面帶數字；「傳給 Bin 看」會把數字帶進留話視窗。
+---
 
-每小時生產看板（`hourly-board.html`，中英文）：算法在 `src/hour.js`，目標用累計取整數，休息會扣掉；看板內容只存在使用者的瀏覽器，連結 `#d=` 帶整張看板。列印是 A4 橫式空白表。
+# 工廠算盤：現場在用的免費計算
 
-停機成本（`downtime-cost.html`）只算少賺的毛利，工資不另外加，加了會重複；加班補做另外列，中文用 4/3 倍、英文用 1.5 倍。庫存持有成本（`inventory-carrying-cost.html`）把倉租和人工當成不會跟著存貨變少的錢。
+拉一拉就有答案，不用登入，數字只留在你的瀏覽器。
 
-嵌入：任何計算頁網址加 `?embed=1` 就是給別人網站放的版本（不算進造訪數）；嵌入碼在「分享這張」的視窗裡，附一個連回來的連結。
+**這件事花你多少錢？** [工廠一年漏掉多少錢](https://binchang2026.github.io/factory-abacus/factory-loss.html) · [急單要加多少錢](https://binchang2026.github.io/factory-abacus/rush-order-fee.html) · [加班還是多請一個人](https://binchang2026.github.io/factory-abacus/overtime-or-hire.html) · [要不要再買一台機台](https://binchang2026.github.io/factory-abacus/buy-another-machine.html) · [作業員走一個要花多少](https://binchang2026.github.io/factory-abacus/operator-turnover-cost.html) · [契約容量訂多少最省](https://binchang2026.github.io/factory-abacus/demand-charge.html) · [爐子分批開省多少](https://binchang2026.github.io/factory-abacus/stagger-startup.html) · [機台一小時成本](https://binchang2026.github.io/factory-abacus/machine-hour-rate.html) · [加工報價怎麼算](https://binchang2026.github.io/factory-abacus/quote-price.html) · [報價少抓一分鐘少賺多少](https://binchang2026.github.io/factory-abacus/quoted-vs-actual-time.html) · [停機一小時少賺多少](https://binchang2026.github.io/factory-abacus/downtime-cost.html) · [不良一年花多少錢](https://binchang2026.github.io/factory-abacus/defect-cost.html) · [庫存放一年要花多少](https://binchang2026.github.io/factory-abacus/inventory-carrying-cost.html)
 
-Excel 範本：`src/static/` 的 quote-price（報價成本表，三個數量一起報；產生程式和檢查程式在總帳 hub/tools/xlsx/quote.py、test_quote.py）、capacity-load、daily-report、standard-time、oee-log、safety-stock、changeover-log、yamazumi（改善前後兩張山積圖）、first-pass-yield（直通率＋不良原因柏拉圖）、skills-matrix（多能工技能表）、production-schedule（生產排程表＋甘特圖）各有中英文，公式和網頁算法對過；示範數字是自編的。
+**現場怎麼排、怎麼量？** [生產排程表](https://binchang2026.github.io/factory-abacus/production-schedule.html) · [人員技能表：誰站哪一站](https://binchang2026.github.io/factory-abacus/skills-matrix.html) · [工廠 Excel 範本](https://binchang2026.github.io/factory-abacus/excel-templates.html) · [節拍時間](https://binchang2026.github.io/factory-abacus/takt-time.html) · [標準工時](https://binchang2026.github.io/factory-abacus/standard-time.html) · [生產前置時間](https://binchang2026.github.io/factory-abacus/lead-time.html) · [生產線平衡率](https://binchang2026.github.io/factory-abacus/line-balance.html) · [需要幾個人](https://binchang2026.github.io/factory-abacus/headcount.html) · [每人每小時產出 UPPH](https://binchang2026.github.io/factory-abacus/upph.html) · [稼動率](https://binchang2026.github.io/factory-abacus/machine-utilization.html) · [設備總合效率 OEE](https://binchang2026.github.io/factory-abacus/oee.html) · [一天能做幾件](https://binchang2026.github.io/factory-abacus/capacity.html) · [換線最少要做幾件](https://binchang2026.github.io/factory-abacus/changeover.html) · [直通率](https://binchang2026.github.io/factory-abacus/first-pass-yield.html) · [要多投幾件](https://binchang2026.github.io/factory-abacus/scrap-allowance.html) · [看板張數](https://binchang2026.github.io/factory-abacus/kanban.html) · [安全庫存](https://binchang2026.github.io/factory-abacus/safety-stock.html) · [存貨週轉天數](https://binchang2026.github.io/factory-abacus/inventory-days.html) · [每小時生產看板](https://binchang2026.github.io/factory-abacus/hourly-board.html) · [山積表](https://binchang2026.github.io/factory-abacus/yamazumi.html) · [工廠佈置圖](https://binchang2026.github.io/factory-abacus/layout.html) · [產能負荷表](https://binchang2026.github.io/factory-abacus/capacity-load.html)
 
-Excel 範本總頁（`excel-templates.html`，中英文）：文字和版面在 `src/xls.page.js`，操作在 `src/xls.js`，預覽的格子在 `src/sheets.json`（從 `src/static/` 的 xlsx 抽出來）。範本改了要重抽 sheets.json。網址後面加 `#yamazumi` 這類代號會直接打開那一份。
+**Excel 範本**：[12 份，中英文，免費下載](https://binchang2026.github.io/factory-abacus/excel-templates.html)
 
-生產排程表（`production-schedule.html`，中英文）：算法和操作在 `src/sched.js`，文字和版面在 `src/sched.page.js`。「幫我排」是 Moore–Hodgson，每台機台的遲交張數最少（和窮舉對過 500 題）；完成日和 Excel 範本同一套規則。
-
-人員技能表（`skills-matrix.html`，中英文）：算法和操作在 `src/skill.js`，文字和版面在 `src/skill.page.js`。一個人只排一站，先讓空位最少、再讓分數最高；「少不了的人」是全員到齊時輪流拿掉一個人算出來的（和另一套算法對過 700 題）。Excel 範本只數每站幾個人會，不排人，所以兩邊的「先教誰」可能不同。
-
-加工報價（`quote-price.html`）：〔材料＋（加工分鐘＋調機分鐘÷件數）×機台一小時÷60〕÷（1−毛利）。`calc.js` 裡的 `sn` 是這一頁自己的留話鈕文字；沒寫就用共用的那句。目錄每多一項，要測 1920×1080 和 360×640。
-
-一年漏掉多少錢（`factory-loss.html`，中英文）：算法和操作在 `src/leak.js`，文字和版面在 `src/leak.page.js`。五個洞：停機、換線、不良、等人、庫存。訂單做得完，停掉的時間只算等的人的工資；做不完，才算少賺的錢，所以預設用「做得完」，數字比較保守。一年用 250 天。停機、不良、庫存三頁和首頁都連過來；留話會帶五個洞的金額。
-
-加班還是請人（`overtime-or-hire.html`）：中文照勞基法，平日加班前 2 小時 4/3 倍、再 2 小時 5/3 倍，一個月 21 個工作天、一個新人給 168 小時；英文用 1.5 倍、160 小時，公式在 `fe`。雇主負擔 20% ＝ 勞退 6% ＋ 勞保就保 13% 的七成 ＋ 健保 5.17% × 60% × 1.56；每年一月要重查，健保平均眷口數現在用 2026 年的。
+Made by [Bin Chang](https://opsprooflab.github.io/author.html), about ten years in factories in Taiwan, China and Southeast Asia. More tools: https://binchang2026.github.io/
