@@ -360,3 +360,6 @@ body.emb{display:grid!important;padding:8px!important;gap:8px!important;grid-tem
 @media (max-width:899px) and (orientation:portrait) and (max-height:620px){.hr:not(.lo2) .htt{display:none}}
 /* 急單加價：小手機扣掉瀏覽器列，三格只留數字 */
 @media (max-width:480px) and (max-height:600px){.bb.nu u,.z4:has(.bb.nu) .vw{display:none}}
+/* 首頁說明裡的公式總表 */
+.fms{border:2px solid currentColor;border-radius:6px;margin-bottom:14px}.fms summary{font-weight:900;font-size:15.5px;padding:10px 12px;cursor:pointer}.fms ol{list-style:none;margin:0;padding:0 12px 6px}.fms li{border-top:1px solid #0003;padding:7px 0 8px}.fms a{font-weight:900;font-size:15px;color:inherit}.fms p{font-size:14px;line-height:1.45;margin:2px 0 0}
+.fqs summary:focus-visible{outline-offset:-3px}
