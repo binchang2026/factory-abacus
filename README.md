@@ -4,6 +4,8 @@ Takt time, OEE, line balance, standard time, safety stock, machining quotes and 
 
 **[Open the calculators](https://binchang2026.github.io/factory-abacus/en/)** · **[中文版](https://binchang2026.github.io/factory-abacus/)** · **[Free Excel templates](https://binchang2026.github.io/factory-abacus/en/excel-templates.html)**
 
+Stuck on a number from your own floor? Open any page and press **Contact**: write what you make and what the number looks like now. 中文請按「留話給我」。
+
 ## What does it cost you?
 [What your factory loses in a year](https://binchang2026.github.io/factory-abacus/en/factory-loss.html) · [Rush order fee](https://binchang2026.github.io/factory-abacus/en/rush-order-fee.html) · [Overtime or hire](https://binchang2026.github.io/factory-abacus/en/overtime-or-hire.html) · [Buy another machine?](https://binchang2026.github.io/factory-abacus/en/buy-another-machine.html) · [Operator turnover cost](https://binchang2026.github.io/factory-abacus/en/operator-turnover-cost.html) · [Demand charge: what one peak costs](https://binchang2026.github.io/factory-abacus/en/demand-charge.html) · [Start ovens in batches](https://binchang2026.github.io/factory-abacus/en/stagger-startup.html) · [Machine hour rate](https://binchang2026.github.io/factory-abacus/en/machine-hour-rate.html) · [Quote price per part](https://binchang2026.github.io/factory-abacus/en/quote-price.html) · [Quoted vs actual time](https://binchang2026.github.io/factory-abacus/en/quoted-vs-actual-time.html) · [Downtime cost](https://binchang2026.github.io/factory-abacus/en/downtime-cost.html) · [Cost of defects](https://binchang2026.github.io/factory-abacus/en/defect-cost.html) · [Inventory carrying cost](https://binchang2026.github.io/factory-abacus/en/inventory-carrying-cost.html)
 
