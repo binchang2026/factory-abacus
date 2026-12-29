@@ -363,3 +363,9 @@ body.emb{display:grid!important;padding:8px!important;gap:8px!important;grid-tem
 /* 首頁說明裡的公式總表 */
 .fms{border:2px solid currentColor;border-radius:6px;margin-bottom:14px}.fms summary{font-weight:900;font-size:15.5px;padding:10px 12px;cursor:pointer}.fms ol{list-style:none;margin:0;padding:0 12px 6px}.fms li{border-top:1px solid #0003;padding:7px 0 8px}.fms a{font-weight:900;font-size:15px;color:inherit}.fms p{font-size:14px;line-height:1.45;margin:2px 0 0}
 .fqs summary:focus-visible{outline-offset:-3px}
+
+/* 說明視窗比畫面長時，「知道了」一直看得到（2026-12-28） */
+#info>.x{position:sticky;bottom:0;display:block;width:100%;box-shadow:0 0 0 8px #fff,0 22px 0 8px #fff}
+
+/* 山積表：瓶頸那一站的代號被上面的 .hot b 變成深紅字配紅底，看不到（12/29） */
+.hot .yt b{color:#fff}
