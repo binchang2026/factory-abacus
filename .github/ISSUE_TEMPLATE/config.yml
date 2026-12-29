@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: "Ask Bin about a number from your floor (private)"
+    url: "https://binchang2026.github.io/factory-abacus/en/#ask-gh"
+    about: "Write what you make and what the number looks like now, and how to reach you. Free, not public."
+  - name: "留話給 Bin（不公開）"
+    url: "https://binchang2026.github.io/factory-abacus/#ask-gh"
+    about: "寫你做什麼、那個數字現在多少，和怎麼聯絡你。免費。"
